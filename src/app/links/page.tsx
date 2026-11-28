@@ -73,7 +73,7 @@ const MORE_LINKS: MoreLink[] = [
     href: "https://www.etsy.com/shop/DGAnimalPrints",
     label: "DGAnimalPrints Etsy shop",
     audience:
-      "The gift for the dog or cat lover in your life — their pet, painted from a photo.",
+      "The gift for any pet lover — dogs, cats, and reptiles too. A bearded dragon, leopard gecko, or ball python, painted from a photo into a portrait they'll treasure.",
   },
   {
     name: "Derivative Genius",
