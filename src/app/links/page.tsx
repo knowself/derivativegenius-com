@@ -1,0 +1,302 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Palette } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Links | Derivative Genius",
+  description:
+    "All of Joe Terry's books and businesses in one place — Proof of Books, KDP books, DGAnimalPrints, ForeverMemoirs, and more.",
+};
+
+const POB_GREEN = "#008b52";
+
+const BOOKS = [
+  {
+    title: "The AI Income Second Act over 50",
+    edition: "Second Edition",
+    description:
+      "Get into tech after 50 — turn decades of experience into a one-person AI consulting business.",
+    detail: "Kindle, paperback & hardcover on Amazon",
+    href: "https://www.amazon.com/dp/B0HL43MYJY",
+    image: "/images/links/second-act-cover.jpg",
+    imageAlt: "Cover of The AI Income Second Act over 50, Second Edition",
+    imageWidth: 640,
+    imageHeight: 1035,
+  },
+  {
+    title: "Grandma, Tell Me Your Story",
+    edition: "Guided memory journal",
+    description:
+      "A guided journal for Grandma — her story, in her own words, kept for the family.",
+    detail: "$16.99 · Paperback on Amazon",
+    href: "https://www.amazon.com/dp/B0HMNMQMXT",
+    image: "/images/links/grandma-cover.jpg",
+    imageAlt: "Cover of Grandma, Tell Me Your Story, a guided memory journal",
+    imageWidth: 600,
+    imageHeight: 862,
+  },
+];
+
+const MORE_LINKS = [
+  {
+    name: "DGAnimalPrints",
+    description:
+      "Custom pet portraits from your photo — $27, ready in 48 hours. Prints from $8.99 on Etsy.",
+    href: "https://www.etsy.com/shop/DGAnimalPrints",
+    label: "DGAnimalPrints Etsy shop",
+  },
+  {
+    name: "Derivative Genius",
+    description:
+      "AI-first web development for local service businesses — Local Presence Engine, $1,500 setup.",
+    href: "/",
+    label: "Derivative Genius agency",
+    internal: true,
+  },
+  {
+    name: "ForeverMemoirs",
+    description:
+      "Living memorials kept by families — chapter-based memorial websites.",
+    href: "https://www.forevermemoirs.com",
+    label: "ForeverMemoirs",
+  },
+  {
+    name: "VoiceGeni",
+    description:
+      "Your voice becomes your book — audio lessons and a KDP book in your name.",
+    href: "https://voicegeni.us",
+    label: "VoiceGeni",
+  },
+  {
+    name: "Removie",
+    description:
+      "Reels on demand — script, voiceover, captions and branding, $49 a reel.",
+    href: "https://removiemcp.com",
+    label: "Removie",
+  },
+  {
+    name: "KnowSelf",
+    description:
+      "Understand yourself with clarity — guided self-discovery, the Human Operating System.",
+    href: "https://knowself.com",
+    label: "KnowSelf",
+  },
+  {
+    name: "The AI Library of our Lives",
+    description:
+      "Joe's YouTube channel — every book promo and talk, with descriptions.",
+    href: "https://www.youtube.com/@AILibraryofourLives",
+    label: "The AI Library of our Lives on YouTube",
+  },
+];
+
+export default function LinksPage() {
+  return (
+    <div className="mx-auto w-full max-w-xl px-5 pb-16 pt-10 sm:pt-14">
+      {/* Page header */}
+      <header className="mb-12">
+        <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+          Joe Terry
+        </h1>
+        <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
+          Author, bookkeeper &amp; builder — every book and business, in one
+          place.
+        </p>
+        <p className="mt-2 text-base text-muted-foreground">
+          You found me on TikTok @derivativegenius
+        </p>
+      </header>
+
+      {/* Section 1 — Proof of Books, standalone */}
+      <section
+        aria-labelledby="pob-heading"
+        className="rounded-3xl border bg-card p-6 text-center shadow-[0_18px_50px_-20px_rgba(0,0,0,0.55)] sm:p-8"
+        style={{ borderColor: `${POB_GREEN}66` }}
+      >
+        <Image
+          src="/images/links/pob-logo.png"
+          alt="Proof of Books logo"
+          width={256}
+          height={256}
+          priority
+          className="mx-auto h-24 w-24 rounded-2xl"
+        />
+        <h2
+          id="pob-heading"
+          className="mt-5 text-3xl font-extrabold tracking-tight text-foreground"
+        >
+          Proof of Books
+        </h2>
+        <p className="mx-auto mt-2 max-w-sm text-lg leading-relaxed text-muted-foreground">
+          Bookkeeping verified by a real person, every month.
+        </p>
+        <p className="mt-3 text-base font-semibold text-foreground">
+          $500/month · First 30 days free
+        </p>
+        <div className="mt-6 flex flex-col gap-3">
+          <a
+            href="https://buy.stripe.com/14A5kDcX65LU4vUfB75c401"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Proof of Books — start your free 30-day trial"
+            className="flex min-h-14 items-center justify-center rounded-xl px-6 text-lg font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            style={{ backgroundColor: POB_GREEN }}
+          >
+            Start your free 30-day trial
+          </a>
+          <a
+            href="https://proofofbooks.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Proof of Books — visit proofofbooks.com"
+            className="flex min-h-14 items-center justify-center rounded-xl border border-border bg-background px-6 text-lg font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Visit proofofbooks.com
+          </a>
+        </div>
+      </section>
+
+      {/* Section 2 — Books, each entry led by its cover */}
+      <section aria-labelledby="books-heading" className="mt-14">
+        <h2
+          id="books-heading"
+          className="text-2xl font-extrabold tracking-tight text-foreground"
+        >
+          Books
+        </h2>
+        <div className="mt-6 flex flex-col gap-5">
+          {BOOKS.map((book) => (
+            <a
+              key={book.href}
+              href={book.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${book.title} — ${book.detail}`}
+              className="group flex min-h-36 items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span className="shrink-0 overflow-hidden rounded-lg shadow-[0_10px_25px_-8px_rgba(0,0,0,0.5)] ring-1 ring-border">
+                <Image
+                  src={book.image}
+                  alt={book.imageAlt}
+                  width={book.imageWidth}
+                  height={book.imageHeight}
+                  className="h-auto w-24 sm:w-28"
+                />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-bold leading-snug text-foreground">
+                  {book.title}
+                </span>
+                <span className="mt-0.5 block text-sm font-semibold text-muted-foreground">
+                  {book.edition}
+                </span>
+                <span className="mt-1.5 block text-base leading-relaxed text-muted-foreground">
+                  {book.description}
+                </span>
+                <span className="mt-2 block text-base font-semibold text-foreground">
+                  {book.detail}
+                </span>
+              </span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
+          ))}
+
+          {/* Bold & Easy Coloring Book for Seniors — no cover image on file */}
+          <a
+            href="https://www.amazon.com/dp/B0HNN49PXZ"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Bold and Easy Coloring Book for Seniors — $9.10, paperback on Amazon"
+            className="group flex min-h-36 items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span className="flex h-auto w-24 shrink-0 items-center justify-center self-stretch rounded-lg bg-muted shadow-[0_10px_25px_-8px_rgba(0,0,0,0.5)] ring-1 ring-border sm:w-28">
+              <Palette
+                aria-hidden="true"
+                className="h-10 w-10 text-muted-foreground"
+              />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-lg font-bold leading-snug text-foreground">
+                Bold &amp; Easy Coloring Book for Seniors
+              </span>
+              <span className="mt-0.5 block text-sm font-semibold text-muted-foreground">
+                Large print · 50 designs
+              </span>
+              <span className="mt-1.5 block text-base leading-relaxed text-muted-foreground">
+                Simple, large-print designs for relaxation — made for seniors.
+              </span>
+              <span className="mt-2 block text-base font-semibold text-foreground">
+                $9.10 · Paperback on Amazon
+              </span>
+            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
+          </a>
+        </div>
+      </section>
+
+      {/* Section 3 — Everything else */}
+      <section aria-labelledby="more-heading" className="mt-14">
+        <h2
+          id="more-heading"
+          className="text-2xl font-extrabold tracking-tight text-foreground"
+        >
+          More from Joe
+        </h2>
+        <div className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
+          {MORE_LINKS.map((item) =>
+            item.internal ? (
+              <Link
+                key={item.href + item.name}
+                href={item.href}
+                aria-label={item.label}
+                className="group flex min-h-16 items-center gap-3 px-5 py-4 transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block text-lg font-bold leading-snug text-foreground">
+                    {item.name}
+                  </span>
+                  <span className="mt-0.5 block text-base leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </Link>
+            ) : (
+              <a
+                key={item.href + item.name}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.label}
+                className="group flex min-h-16 items-center gap-3 px-5 py-4 transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block text-lg font-bold leading-snug text-foreground">
+                    {item.name}
+                  </span>
+                  <span className="mt-0.5 block text-base leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+            ),
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
