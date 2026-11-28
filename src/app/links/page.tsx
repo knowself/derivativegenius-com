@@ -56,13 +56,24 @@ const BOOKS = [
   },
 ];
 
-const MORE_LINKS = [
+type MoreLink = {
+  name: string;
+  description: string;
+  href: string;
+  label: string;
+  internal?: boolean;
+  audience?: string;
+};
+
+const MORE_LINKS: MoreLink[] = [
   {
     name: "DGAnimalPrints",
     description:
       "Custom pet portraits from your photo — $27, ready in 48 hours. Prints from $8.99 on Etsy.",
     href: "https://www.etsy.com/shop/DGAnimalPrints",
     label: "DGAnimalPrints Etsy shop",
+    audience:
+      "The gift for the dog or cat lover in your life — their pet, painted from a photo.",
   },
   {
     name: "Derivative Genius",
@@ -255,6 +266,11 @@ export default function LinksPage() {
                   <span className="mt-0.5 block text-base leading-relaxed text-muted-foreground">
                     {item.description}
                   </span>
+                  {item.audience ? (
+                    <span className="mt-1 block text-base italic leading-relaxed text-foreground">
+                      {item.audience}
+                    </span>
+                  ) : null}
                 </span>
                 <ArrowUpRight
                   aria-hidden="true"
@@ -277,6 +293,11 @@ export default function LinksPage() {
                   <span className="mt-0.5 block text-base leading-relaxed text-muted-foreground">
                     {item.description}
                   </span>
+                  {item.audience ? (
+                    <span className="mt-1 block text-base italic leading-relaxed text-foreground">
+                      {item.audience}
+                    </span>
+                  ) : null}
                 </span>
                 <ArrowUpRight
                   aria-hidden="true"
