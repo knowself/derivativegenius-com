@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Palette } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -35,6 +35,18 @@ const BOOKS = [
     imageAlt: "Cover of Grandma, Tell Me Your Story, a guided memory journal",
     imageWidth: 600,
     imageHeight: 862,
+  },
+  {
+    title: "Bold & Easy Coloring Book for Seniors",
+    edition: "Large print · 50 designs",
+    description:
+      "Simple, large-print designs for relaxation — made for seniors.",
+    detail: "$9.10 · Paperback on Amazon",
+    href: "https://www.amazon.com/dp/B0HNN49PXZ",
+    image: "/images/links/coloring-cover.jpg",
+    imageAlt: "Cover of Bold & Easy Coloring Book for Seniors",
+    imageWidth: 570,
+    imageHeight: 743,
   },
 ];
 
@@ -204,40 +216,6 @@ export default function LinksPage() {
               />
             </a>
           ))}
-
-          {/* Bold & Easy Coloring Book for Seniors — no cover image on file */}
-          <a
-            href="https://www.amazon.com/dp/B0HNN49PXZ"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Bold and Easy Coloring Book for Seniors — $9.10, paperback on Amazon"
-            className="group flex min-h-36 items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-accent/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            <span className="flex h-auto w-24 shrink-0 items-center justify-center self-stretch rounded-lg bg-muted shadow-[0_10px_25px_-8px_rgba(0,0,0,0.5)] ring-1 ring-border sm:w-28">
-              <Palette
-                aria-hidden="true"
-                className="h-10 w-10 text-muted-foreground"
-              />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-lg font-bold leading-snug text-foreground">
-                Bold &amp; Easy Coloring Book for Seniors
-              </span>
-              <span className="mt-0.5 block text-sm font-semibold text-muted-foreground">
-                Large print · 50 designs
-              </span>
-              <span className="mt-1.5 block text-base leading-relaxed text-muted-foreground">
-                Simple, large-print designs for relaxation — made for seniors.
-              </span>
-              <span className="mt-2 block text-base font-semibold text-foreground">
-                $9.10 · Paperback on Amazon
-              </span>
-            </span>
-            <ArrowUpRight
-              aria-hidden="true"
-              className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </a>
         </div>
       </section>
 
