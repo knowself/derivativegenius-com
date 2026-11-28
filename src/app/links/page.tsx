@@ -19,6 +19,8 @@ const BOOKS = [
       "Get into tech after 50 — turn decades of experience into a one-person AI consulting business.",
     detail: "Kindle, paperback & hardcover on Amazon",
     href: "https://www.amazon.com/dp/B0HL43MYJY",
+    audience:
+      "The gift for someone over 50 ready to turn a lifetime of experience into income with AI — no tech background needed, no starting over.",
     image: "/images/links/second-act-cover.jpg",
     imageAlt: "Cover of The AI Income Second Act over 50, Second Edition",
     imageWidth: 640,
@@ -31,6 +33,8 @@ const BOOKS = [
       "A guided journal for Grandma — her story, in her own words, kept for the family.",
     detail: "$16.99 · Paperback on Amazon",
     href: "https://www.amazon.com/dp/B0HMNMQMXT",
+    audience:
+      "The gift for Grandma — her life story, in her own words — and a keepsake the whole family will treasure.",
     image: "/images/links/grandma-cover.jpg",
     imageAlt: "Cover of Grandma, Tell Me Your Story, a guided memory journal",
     imageWidth: 600,
@@ -43,6 +47,8 @@ const BOOKS = [
       "Simple, large-print designs for relaxation — made for seniors.",
     detail: "$9.10 · Paperback on Amazon",
     href: "https://www.amazon.com/dp/B0HNN49PXZ",
+    audience:
+      "The gift for a senior who loves to color — big, bold, easy-to-see designs for relaxed afternoons.",
     image: "/images/links/coloring-cover.jpg",
     imageAlt: "Cover of Bold & Easy Coloring Book for Seniors",
     imageWidth: 570,
@@ -169,14 +175,17 @@ export default function LinksPage() {
         </div>
       </section>
 
-      {/* Section 2 — Books, each entry led by its cover */}
-      <section aria-labelledby="books-heading" className="mt-14">
+      {/* Section 2 — Gifts: the books, each a gift for the right person */}
+      <section aria-labelledby="gifts-heading" className="mt-14">
         <h2
-          id="books-heading"
+          id="gifts-heading"
           className="text-2xl font-extrabold tracking-tight text-foreground"
         >
-          Books
+          Gifts
         </h2>
+        <p className="mt-2 text-lg leading-relaxed text-muted-foreground">
+          Every book makes a thoughtful gift for the right person.
+        </p>
         <div className="mt-6 flex flex-col gap-5">
           {BOOKS.map((book) => (
             <a
@@ -205,6 +214,9 @@ export default function LinksPage() {
                 </span>
                 <span className="mt-1.5 block text-base leading-relaxed text-muted-foreground">
                   {book.description}
+                </span>
+                <span className="mt-1.5 block text-base italic leading-relaxed text-foreground">
+                  {book.audience}
                 </span>
                 <span className="mt-2 block text-base font-semibold text-foreground">
                   {book.detail}
