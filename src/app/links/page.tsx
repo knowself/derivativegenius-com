@@ -67,15 +67,6 @@ type MoreLink = {
 
 const MORE_LINKS: MoreLink[] = [
   {
-    name: "DGAnimalPrints",
-    description:
-      "Custom pet portraits from your photo — $27, ready in 48 hours. Prints from $8.99 on Etsy.",
-    href: "https://www.etsy.com/shop/DGAnimalPrints",
-    label: "DGAnimalPrints Etsy shop",
-    audience:
-      "The gift for any pet lover — dogs, cats, and reptiles too. A bearded dragon, leopard gecko, or ball python, painted from a photo into a portrait they'll treasure.",
-  },
-  {
     name: "Derivative Genius",
     description:
       "AI-first web development for local service businesses — Local Presence Engine, $1,500 setup.",
@@ -239,6 +230,52 @@ export default function LinksPage() {
               />
             </a>
           ))}
+        </div>
+      </section>
+
+      {/* Featured gift — DGAnimalPrints custom pet portraits */}
+      <section
+        aria-labelledby="dganimalprints-heading"
+        className="mt-14 rounded-3xl border bg-card p-6 text-center shadow-[0_18px_50px_-20px_rgba(0,0,0,0.55)] sm:p-8"
+        style={{ borderColor: "#f1641e66" }}
+      >
+        <p className="text-base font-bold uppercase tracking-widest text-muted-foreground">
+          DGAnimalPrints
+        </p>
+        <h2
+          id="dganimalprints-heading"
+          className="mt-2 text-3xl font-extrabold tracking-tight text-foreground"
+        >
+          Give them their pet, painted.
+        </h2>
+        <p className="mx-auto mt-3 max-w-sm text-lg leading-relaxed text-muted-foreground">
+          A custom portrait of their pet, painted from your photo — dogs,
+          cats, bearded dragons, leopard geckos, ball pythons, any pet at
+          all. One of a kind, made to order, ready in 48 hours.
+        </p>
+        <p className="mt-3 text-base font-semibold text-foreground">
+          $27 for a custom portrait · Prints from $8.99
+        </p>
+        <div className="mt-6 flex flex-col gap-3">
+          <a
+            href="https://www.etsy.com/listing/4625211889"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="DGAnimalPrints — order a custom pet portrait for $27 on Etsy"
+            className="flex min-h-14 items-center justify-center rounded-xl px-6 text-lg font-bold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            style={{ backgroundColor: "#f1641e" }}
+          >
+            Order a custom pet portrait — $27
+          </a>
+          <a
+            href="https://www.etsy.com/shop/DGAnimalPrints"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="DGAnimalPrints — browse the Etsy shop"
+            className="flex min-h-14 items-center justify-center rounded-xl border border-border bg-background px-6 text-lg font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Browse the Etsy shop
+          </a>
         </div>
       </section>
 
