@@ -77,6 +77,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/privacy-policy" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
                 <a href="tel:+13103799822" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                   Call: (310) 379-9822
                 </a>
