@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
+import TrackedReelBuyLink from "../../components/TrackedReelBuyLink";
 
 export const metadata: Metadata = {
   title: "Reels on Demand — One Reel. One Day. $49. | Derivative Genius",
@@ -67,15 +68,13 @@ export default function ReelsPage() {
           $49 <span className="text-lg font-semibold text-muted-foreground">· one reel · paid up front</span>
         </p>
         <div className="mt-6 flex flex-col gap-3">
-          <a
+          <TrackedReelBuyLink
             href={PAYMENT_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Get my reel — pay $49"
+            location="buy-card"
             className="flex min-h-14 items-center justify-center rounded-xl bg-primary px-6 text-lg font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Get my reel — $49
-          </a>
+          </TrackedReelBuyLink>
           <p className="text-base leading-relaxed text-muted-foreground">
             Rather talk first?{" "}
             <Link
@@ -157,15 +156,13 @@ export default function ReelsPage() {
           Your story, told right — with your face, your words, and your brand
           on the end.
         </p>
-        <a
+        <TrackedReelBuyLink
           href={PAYMENT_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Get my reel — pay $49"
+          location="closing"
           className="mt-6 flex min-h-14 items-center justify-center rounded-xl bg-primary px-6 text-lg font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Get my reel — $49
-        </a>
+        </TrackedReelBuyLink>
       </section>
     </div>
   );
