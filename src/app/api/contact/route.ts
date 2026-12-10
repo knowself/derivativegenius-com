@@ -43,7 +43,11 @@ export async function POST(req: Request) {
       }
     }
 
-    await sendLeadNotification({
+    // Dec 10, 2026: the old code ignored the send result and returned 201
+    // even when the email never went out — that is how leads silently
+    // vanished into Trash. A failed send now returns 503 honestly. The
+    // lead row above is still saved, so the inquiry itself is never lost.
+    const notification = await sendLeadNotification({
       name: parsed.name,
       email: parsed.email,
       company: parsed.company,
@@ -53,6 +57,16 @@ export async function POST(req: Request) {
       leadId,
       createdAt,
     });
+
+    if (!notification.sent) {
+      return Response.json(
+        {
+          success: false,
+          error: "We couldn't send your message. Please try again in a minute.",
+        },
+        { status: 503 }
+      );
+    }
 
     return Response.json(
       {
