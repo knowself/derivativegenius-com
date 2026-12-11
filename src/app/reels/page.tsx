@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
-import TrackedReelBuyLink from "../../components/TrackedReelBuyLink";
+import ReelBuyLink from "../../components/ReelBuyLink";
+import {
+  VoicePickProvider,
+  VoicePickStatus,
+} from "../../components/VoicePickContext";
 import VoicePicker from "../../components/VoicePicker";
 
 export const metadata: Metadata = {
@@ -28,7 +32,7 @@ const STEPS = [
   },
   {
     title: "Send what we need",
-    body: "Your face photo, the story or scenario you want it to tell — or what you want it to say — up to 5 pictures, and the voice you picked. Fewer is fine, even one.",
+    body: "Pick your voice below, then pay. After you pay, send your face photo and the story or scenario — up to 5 pictures — to joe@derivativegenius.com. Your voice pick is already attached to your payment.",
   },
   {
     title: "Your reel arrives within 24 hours",
@@ -38,7 +42,8 @@ const STEPS = [
 
 export default function ReelsPage() {
   return (
-    <div className="mx-auto w-full max-w-xl px-5 pb-16 pt-10 sm:pt-14">
+    <VoicePickProvider>
+      <div className="mx-auto w-full max-w-xl px-5 pb-16 pt-10 sm:pt-14">
       {/* Page header */}
       <header className="mb-10">
         <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
@@ -69,13 +74,14 @@ export default function ReelsPage() {
           $49 <span className="text-lg font-semibold text-muted-foreground">· one reel · paid up front</span>
         </p>
         <div className="mt-6 flex flex-col gap-3">
-          <TrackedReelBuyLink
+          <ReelBuyLink
             href={PAYMENT_LINK}
             location="buy-card"
             className="flex min-h-14 items-center justify-center rounded-xl bg-primary px-6 text-lg font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Get my reel — $49
-          </TrackedReelBuyLink>
+          </ReelBuyLink>
+          <VoicePickStatus />
           <p className="text-base leading-relaxed text-muted-foreground">
             Rather talk first?{" "}
             <Link
@@ -160,15 +166,16 @@ export default function ReelsPage() {
           Your story, told right — with your face, your words, and your brand
           on the end.
         </p>
-        <TrackedReelBuyLink
+        <ReelBuyLink
           href={PAYMENT_LINK}
           location="closing"
           className="mt-6 flex min-h-14 items-center justify-center rounded-xl bg-primary px-6 text-lg font-bold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Get my reel — $49
-        </TrackedReelBuyLink>
+        </ReelBuyLink>
       </section>
-    </div>
+      </div>
+    </VoicePickProvider>
   );
 }
 

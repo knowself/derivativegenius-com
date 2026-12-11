@@ -1,24 +1,13 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { Mic, Pause, Play } from "lucide-react";
-
-// The five voices a client can pick today. All Kokoro voices, cleared for
-// client work. Each sample reads the same line:
-// "Your story, told right — with your face, your words, and your brand."
-const VOICES = [
-  { id: "heart", name: "Heart", blurb: "Warm female voice", src: "/voices/heart.mp3" },
-  { id: "bella", name: "Bella", blurb: "Bright female voice", src: "/voices/bella.mp3" },
-  { id: "sarah", name: "Sarah", blurb: "Energetic female voice", src: "/voices/sarah.mp3" },
-  { id: "adam", name: "Adam", blurb: "Deep male voice", src: "/voices/adam.mp3" },
-  { id: "michael", name: "Michael", blurb: "Conversational male voice", src: "/voices/michael.mp3" },
-] as const;
-
-type VoiceId = (typeof VOICES)[number]["id"];
+import { Check, Mic, Pause, Play } from "lucide-react";
+import { VOICES, useVoicePick, type VoiceId } from "./VoicePickContext";
 
 export default function VoicePicker() {
   const [playingId, setPlayingId] = useState<VoiceId | null>(null);
   const [failedId, setFailedId] = useState<VoiceId | null>(null);
+  const { selected, select } = useVoicePick();
   const audioRefs = useRef<Map<VoiceId, HTMLAudioElement | null> | null>(null);
 
   const getAudioMap = () => {
@@ -59,15 +48,21 @@ export default function VoicePicker() {
       </h2>
       <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
         Hear each voice read the same line. Pick the one that sounds like
-        your business — then tell us your pick when you send your photos and
-        story.
+        your business — your pick is attached to your payment
+        automatically, so there&apos;s nothing extra to send.
       </p>
       <ul className="mt-6 divide-y divide-border overflow-hidden rounded-2xl border bg-card">
         {VOICES.map((voice) => {
           const isPlaying = playingId === voice.id;
           const failed = failedId === voice.id;
+          const isSelected = selected === voice.id;
           return (
-            <li key={voice.id} className="flex items-center gap-4 p-4 sm:p-5">
+            <li
+              key={voice.id}
+              className={`flex items-center gap-4 p-4 sm:p-5 ${
+                isSelected ? "bg-primary/5" : ""
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => toggle(voice.id)}
@@ -105,6 +100,30 @@ export default function VoicePicker() {
                   </span>
                 ) : null}
               </span>
+              <button
+                type="button"
+                onClick={() => select(voice.id)}
+                aria-pressed={isSelected}
+                aria-label={
+                  isSelected
+                    ? `${voice.name} is your pick`
+                    : `Use ${voice.name} for your reel`
+                }
+                className={`ml-auto flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-base font-bold transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  isSelected
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-primary/10 text-primary"
+                }`}
+              >
+                {isSelected ? (
+                  <>
+                    <Check className="h-5 w-5" aria-hidden="true" strokeWidth={3} />
+                    Selected
+                  </>
+                ) : (
+                  "Use this voice"
+                )}
+              </button>
               <audio
                 ref={(el) => {
                   getAudioMap().set(voice.id, el);
