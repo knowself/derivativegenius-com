@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Video, Music, Phone, ArrowRight } from "lucide-react";
+import { Video, Music, Phone, ArrowRight, Clapperboard, Check } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 
 /**
@@ -11,6 +11,10 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
  * the card links to /free-audit so other industries can pick their page.
  * Jingle slot plays Joe's real sung earworm take (public/audio/dg-earworm-jingle-v2.mp3);
  * the full studio mix ships with the Growth Retainer.
+ * Reels proof band (Joe, Dec 10, 2026 — Plan B, "Reels as the proof"):
+ * the real Babs demo reel (public/videos/reels-demo-babs.mp4) shows what
+ * the $49 Reels on Demand product buys; the button goes to /reels, which
+ * is unchanged. No autoplay — press play, same standard as the rest.
  * Copy is visitor-facing — no internal production notes on the live page.
  */
 export function EatYourOwnCooking() {
@@ -100,6 +104,61 @@ export function EatYourOwnCooking() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Reels on Demand proof band — the demo is the product */}
+      <Card className="border-emerald-500/20">
+        <CardContent className="flex flex-col items-center gap-8 p-6 sm:p-8 md:flex-row md:items-center">
+          <video
+            controls
+            preload="none"
+            playsInline
+            poster="/videos/reels-demo-babs-poster.jpg"
+            src="/videos/reels-demo-babs.mp4"
+            aria-label="Demo reel — the kind of reel we make for your business"
+            className="aspect-[9/16] w-full max-w-[280px] shrink-0 rounded-xl border border-slate-200 object-cover dark:border-slate-800"
+          >
+            Your browser can&apos;t play video — <a href="/videos/reels-demo-babs.mp4" className="underline">download it</a>.
+          </video>
+          <div className="min-w-0 space-y-4 text-center md:text-left">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600/20 text-emerald-600 border border-emerald-500/30 dark:text-emerald-400 md:mx-0">
+              <Clapperboard className="h-6 w-6" />
+            </div>
+            <h3 className="text-balance text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              This is what $49 buys.
+            </h3>
+            <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+              A real reel about your business — your story, your face,
+              captions burned in, your brand on the end card. Press play.
+              That&apos;s the product, not a mock-up.
+            </p>
+            <ul className="mx-auto grid max-w-md grid-cols-1 gap-2 text-left sm:grid-cols-2 md:mx-0">
+              {[
+                "Script — your story, in your words",
+                "Voiceover — you pick the voice",
+                "Captions burned in",
+                "Delivered in 24 hours",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <Check className="mt-1 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" strokeWidth={3} aria-hidden="true" />
+                  <span className="text-base leading-relaxed text-slate-700 dark:text-slate-200">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-col items-center gap-2 pt-2 md:items-start">
+              <Link
+                href="/reels"
+                className="inline-flex min-h-14 items-center justify-center rounded-xl bg-emerald-600 px-7 text-lg font-bold text-white shadow-lg shadow-emerald-600/30 transition-colors hover:bg-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+              >
+                Get one for your business — $49
+              </Link>
+              <p className="text-base text-slate-600 dark:text-slate-400">
+                One reel. One day. No subscription.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
+
