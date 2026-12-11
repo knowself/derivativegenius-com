@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import TrackedReelBuyLink from "../../components/TrackedReelBuyLink";
+import VoicePicker from "../../components/VoicePicker";
 
 export const metadata: Metadata = {
   title: "Reels on Demand — One Reel. One Day. $49. | Derivative Genius",
@@ -13,7 +14,7 @@ const PAYMENT_LINK = "https://buy.stripe.com/bJecN4clx5rR36tbUAfjG00";
 
 const INCLUDED = [
   "Script — your story, in your words",
-  "Voiceover",
+  "Voiceover — you pick the voice",
   "Captions burned in",
   "Your branding on the end card",
   "One revision",
@@ -27,7 +28,7 @@ const STEPS = [
   },
   {
     title: "Send what we need",
-    body: "Your face photo, the story or scenario you want it to tell — or what you want it to say — and up to 5 pictures. Fewer is fine, even one.",
+    body: "Your face photo, the story or scenario you want it to tell — or what you want it to say — up to 5 pictures, and the voice you picked. Fewer is fine, even one.",
   },
   {
     title: "Your reel arrives within 24 hours",
@@ -88,6 +89,9 @@ export default function ReelsPage() {
           </p>
         </div>
       </section>
+
+      {/* Pick your voice */}
+      <VoicePicker />
 
       {/* What's included */}
       <section aria-labelledby="included-heading" className="mt-14">
@@ -167,3 +171,4 @@ export default function ReelsPage() {
     </div>
   );
 }
+
