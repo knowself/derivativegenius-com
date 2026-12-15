@@ -65,4 +65,10 @@ describe('dashboard routing (three audiences)', () => {
     expect(canPerformCenturionAction('viewer', 'delete_campaigns')).toBe(false);
     expect(canPerformCenturionAction('customer', 'delete_campaigns')).toBe(false);
   });
+  it('restricts audit deletion to root', () => {
+    expect(canPerformCenturionAction('centurion_admin', 'delete_audits')).toBe(true);
+    expect(canPerformCenturionAction('prospector', 'delete_audits')).toBe(false);
+    expect(canPerformCenturionAction('viewer', 'delete_audits')).toBe(false);
+    expect(canPerformCenturionAction('customer', 'delete_audits')).toBe(false);
+  });
 });

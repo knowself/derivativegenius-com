@@ -25,7 +25,8 @@ export type CenturionAction =
   | 'manage_team'
   | 'export'
   | 'delete_prospects'
-  | 'delete_campaigns';
+  | 'delete_campaigns'
+  | 'delete_audits';
 
 export interface UserSession {
   userId: string;
@@ -63,6 +64,7 @@ const actionRoles: Record<CenturionAction, readonly UserRole[]> = {
   export: ['centurion_admin'],
   delete_prospects: ['centurion_admin'],
   delete_campaigns: ['centurion_admin'],
+  delete_audits: ['centurion_admin'],
 };
 
 export function canPerformCenturionAction(
