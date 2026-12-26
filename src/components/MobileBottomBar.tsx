@@ -45,7 +45,7 @@ export function MobileBottomBar() {
               <Link
                 href="/contact"
                 onClick={() => Haptics.confirm()}
-                className="flex-1 min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs font-semibold active:scale-95 transition-all px-2"
+                className="flex-1 min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-sm font-semibold active:scale-95 transition-all px-2"
                 aria-label="Request a free website audit"
               >
                 <ClipboardCheck className="h-4 w-4 text-blue-400 shrink-0" />
@@ -55,7 +55,7 @@ export function MobileBottomBar() {
               <a
                 href="mailto:joe@derivativegenius.com?subject=AI%20Web%20Dev%20Inquiry"
                 onClick={() => Haptics.confirm()}
-                className="flex-1 min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-xs font-medium active:scale-95 transition-all px-2"
+                className="flex-1 min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm font-medium active:scale-95 transition-all px-2"
                 aria-label="Email Agency"
                 title="Email joe@derivativegenius.com"
               >
@@ -65,7 +65,7 @@ export function MobileBottomBar() {
               <a
                 href="tel:+13103799822"
                 onClick={() => Haptics.confirm()}
-                className="flex-[1.25] min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-emerald-600 px-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-emerald-600/30 active:scale-95 transition-all"
+                className="flex-[1.25] min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-emerald-700 px-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-600/30 active:scale-95 transition-all"
                 aria-label="Call Joe Terry directly: (310) 379-9822"
                 title="Call (310) 379-9822"
               >
@@ -78,7 +78,7 @@ export function MobileBottomBar() {
               {/* Primary CTA Bottom Sheet Trigger */}
               <button
                 onClick={handleOpenSheet}
-                className="flex-[1.25] min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-blue-600 px-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-600/30 active:scale-95 transition-all"
+                className="flex-[1.25] min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-blue-700 px-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 active:scale-95 transition-all"
               >
                 <Sparkles className="h-4 w-4 shrink-0" />
                 <span className="truncate">Build Project</span>
@@ -88,7 +88,7 @@ export function MobileBottomBar() {
               <a
                 href="mailto:joe@derivativegenius.com?subject=AI%20Web%20Dev%20Inquiry"
                 onClick={() => Haptics.confirm()}
-                className="flex-1 min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-xs font-medium active:scale-95 transition-all px-2"
+                className="flex-1 min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-slate-900 border border-slate-800 text-slate-200 text-sm font-medium active:scale-95 transition-all px-2"
                 aria-label="Email Agency"
                 title="Email joe@derivativegenius.com"
               >
@@ -100,7 +100,7 @@ export function MobileBottomBar() {
               <a
                 href="tel:+13103799822"
                 onClick={() => Haptics.confirm()}
-                className="flex-1 min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 text-xs font-semibold active:scale-95 transition-all px-2"
+                className="flex-1 min-w-0 inline-flex items-center justify-center space-x-1.5 min-h-[48px] rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 text-sm font-semibold active:scale-95 transition-all px-2"
                 aria-label="Call Joe Terry directly: (310) 379-9822"
                 title="Call (310) 379-9822"
               >
@@ -133,7 +133,7 @@ export function MobileBottomBar() {
         ) : (
           <form onSubmit={handleQuickSubmit} className="space-y-4 pt-1" suppressHydrationWarning>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1">
                 Your Name
               </label>
               <input
@@ -151,7 +151,7 @@ export function MobileBottomBar() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1">
                 Work Email
               </label>
               <input
@@ -170,7 +170,7 @@ export function MobileBottomBar() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1">
                 Project Focus
               </label>
               <select
