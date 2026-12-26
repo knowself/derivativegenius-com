@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { LogIn, Menu, Phone, UserPlus, X } from "lucide-react";
-import { SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
 import { CenturionIcon } from "@/components/CenturionIcon";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Logo } from "@/components/Logo";
@@ -67,31 +66,12 @@ export function Header() {
           {/* Sun/Moon Theme Toggle */}
           <ThemeToggle />
 
-          <Show when="signed-out">
-            <SignInButton mode="modal">
-              <button
-                type="button"
-                title="Sign in"
-                aria-label="Sign in"
-                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-transparent text-slate-600 dark:text-slate-300 transition-all hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-blue-600 dark:hover:text-blue-400"
-              >
-                <LogIn className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </SignInButton>
-            <SignUpButton mode="modal">
-              <button
-                type="button"
-                title="Sign up"
-                aria-label="Sign up"
-                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 transition-all hover:border-slate-400 dark:hover:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400"
-              >
-                <UserPlus className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </SignUpButton>
-          </Show>
-          <Show when="signed-in">
-            <UserButton />
-          </Show>
+          <Link href="/sign-in" title="Sign in" aria-label="Sign in" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-transparent text-slate-600 dark:text-slate-300 transition-all hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900 hover:text-blue-600 dark:hover:text-blue-400">
+            <LogIn className="h-5 w-5" aria-hidden="true" />
+          </Link>
+          <Link href="/sign-up" title="Sign up" aria-label="Sign up" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 transition-all hover:border-slate-400 dark:hover:border-slate-600 hover:bg-slate-200 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400">
+            <UserPlus className="h-5 w-5" aria-hidden="true" />
+          </Link>
 
           {/* Single Icon-only link to Centurion Console */}
           <Link
@@ -152,38 +132,14 @@ export function Header() {
               <span className="ml-2 font-medium">Centurion Operator Console</span>
             </Link>
 
-            <Show when="signed-out">
-              <div className="flex items-center space-x-3 pt-2">
-                <SignInButton mode="modal">
-                  <button
-                    type="button"
-                    onClick={() => setIsOpen(false)}
-                    title="Sign in"
-                    aria-label="Sign in"
-                    className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 transition-colors hover:border-slate-400 dark:hover:border-slate-600 hover:text-blue-600 dark:hover:text-blue-400"
-                  >
-                    <LogIn className="h-6 w-6" aria-hidden="true" />
-                  </button>
-                </SignInButton>
-                <SignUpButton mode="modal">
-                  <button
-                    type="button"
-                    onClick={() => setIsOpen(false)}
-                    title="Sign up"
-                    aria-label="Sign up"
-                    className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl bg-blue-600 text-white transition-colors hover:bg-blue-500"
-                  >
-                    <UserPlus className="h-6 w-6" aria-hidden="true" />
-                  </button>
-                </SignUpButton>
-              </div>
-            </Show>
-            <Show when="signed-in">
-              <div className="flex items-center space-x-3 py-3 px-3">
-                <UserButton />
-                <span className="text-base font-medium text-slate-700 dark:text-slate-200">Account</span>
-              </div>
-            </Show>
+            <div className="flex items-center space-x-3 pt-2">
+              <Link href="/sign-in" onClick={() => setIsOpen(false)} title="Sign in" aria-label="Sign in" className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+                <LogIn className="h-6 w-6" aria-hidden="true" />
+              </Link>
+              <Link href="/sign-up" onClick={() => setIsOpen(false)} title="Sign up" aria-label="Sign up" className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl bg-blue-700 text-white">
+                <UserPlus className="h-6 w-6" aria-hidden="true" />
+              </Link>
+            </div>
           </nav>
         </div>
       )}

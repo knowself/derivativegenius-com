@@ -119,7 +119,7 @@ export default function HomePage() {
       <section className="relative mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <h1 className="mt-6 text-balance font-extrabold leading-[1.08] tracking-tight text-slate-900 dark:text-white text-3xl sm:text-6xl lg:text-7xl">
           Website + Blog + Podcasts <br className="hidden sm:block" />
-          <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-600 dark:from-blue-400 dark:via-indigo-400 dark:to-emerald-400 bg-clip-text text-transparent">
+          <span className="text-emerald-700 dark:text-emerald-400">
             Makes Your Phone Ring
           </span>
         </h1>
@@ -147,7 +147,7 @@ export default function HomePage() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <a
             href="tel:+13103799822"
-            className="inline-flex items-center space-x-2.5 rounded-xl bg-emerald-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-emerald-600/30 transition-all hover:bg-emerald-500 hover:shadow-emerald-500/50 text-base active:scale-95"
+            className="inline-flex items-center space-x-2.5 rounded-xl bg-emerald-700 px-7 py-3.5 font-semibold text-white shadow-lg shadow-emerald-700/30 transition-all hover:bg-emerald-600 text-base active:scale-95"
           >
             <Phone className="h-5 w-5" />
             <span>Call Joe Terry: (310) 379-9822</span>
@@ -162,7 +162,7 @@ export default function HomePage() {
         </div>
 
         {/* Book link */}
-        <p className="mx-auto mt-8 max-w-4xl text-center text-sm text-slate-600 dark:text-slate-400">
+        <p className="mx-auto mt-8 max-w-4xl text-center text-base text-slate-600 dark:text-slate-400">
           Free book:{" "}
           <Link href="/book" className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
             Local Internet Presence
@@ -203,10 +203,10 @@ export default function HomePage() {
                     <span className="font-mono text-xs font-bold text-blue-600 dark:text-blue-400">{item.num}</span>
                   </div>
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">{item.title}</h3>
-                  <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+                  <div className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
                     {item.analogy}
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{item.text}</p>
+                  <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">{item.text}</p>
                 </div>
               );
             })}
@@ -221,7 +221,7 @@ export default function HomePage() {
               {clientBenefits.map((ben, bIdx) => (
                 <div key={bIdx} className="flex items-start space-x-3 rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950/50 p-4 shadow-xs">
                   <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <span className="text-sm text-slate-700 dark:text-slate-200">{ben}</span>
+                  <span className="text-base text-slate-700 dark:text-slate-200">{ben}</span>
                 </div>
               ))}
             </div>
@@ -233,7 +233,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 dark:border-emerald-500/30 dark:bg-slate-900/80 p-8 sm:p-12 backdrop-blur-xl space-y-10 shadow-sm">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="inline-flex items-center rounded-full border border-emerald-300 bg-emerald-100/80 dark:border-emerald-500/30 dark:bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
+            <div className="inline-flex items-center rounded-full border border-emerald-300 bg-emerald-100/80 dark:border-emerald-500/30 dark:bg-emerald-500/10 px-4 py-1.5 text-sm font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">
               Local Presence / GEO / Direct-Response — Our Primary Offer
             </div>
             <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white sm:text-4xl">
@@ -254,12 +254,12 @@ export default function HomePage() {
                       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 border border-emerald-300 dark:bg-emerald-600/20 dark:text-emerald-400 dark:border-emerald-500/30">
                         <IconComp className="h-6 w-6" />
                       </div>
-                      <span className="rounded-full bg-emerald-100 border border-emerald-300 dark:bg-emerald-500/10 dark:border-emerald-500/20 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                      <span className="rounded-full bg-emerald-100 border border-emerald-300 dark:bg-emerald-500/10 dark:border-emerald-500/20 px-3 py-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">
                         {offer.badge}
                       </span>
                     </div>
                     <CardTitle className="mt-4 text-2xl">{offer.title}</CardTitle>
-                    <CardDescription className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-2">
+                    <CardDescription className="mt-2 text-base text-slate-600 dark:text-slate-300 leading-relaxed space-y-2">
                       <span className="block">
                         <span className="font-semibold text-slate-900 dark:text-slate-200">Problem: </span>
                         {offer.problem}
@@ -274,7 +274,7 @@ export default function HomePage() {
                   <CardContent className="pt-4">
                     <Link
                       href="/contact"
-                      className="inline-flex items-center space-x-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300"
+                      className="inline-flex min-h-[44px] items-center space-x-1.5 text-base font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300"
                     >
                       <span>Get Scope Estimate</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -303,19 +303,19 @@ export default function HomePage() {
               className={`relative overflow-hidden flex flex-col justify-between ${tier.secondary ? "opacity-90" : "border-emerald-300/60 dark:border-emerald-500/20"}`}
             >
               <CardHeader>
-                <div className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <div className="text-sm font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                   {tier.price}
                 </div>
                 <CardTitle className="mt-2 text-xl">{tier.name}</CardTitle>
-                <CardDescription className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <CardDescription className="mt-2 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                   {tier.detail}
-                  <span className="mt-2 block text-xs text-slate-500 dark:text-slate-400">{tier.note}</span>
+                  <span className="mt-2 block text-sm text-slate-500 dark:text-slate-400">{tier.note}</span>
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center space-x-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300"
+                  className="inline-flex min-h-[44px] items-center space-x-1.5 text-base font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300"
                 >
                   <span>Request a Proposal</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -326,14 +326,14 @@ export default function HomePage() {
           <Card className="relative overflow-hidden flex flex-col justify-center border-dashed">
             <CardHeader>
               <CardTitle className="text-xl">Need proof before you commit?</CardTitle>
-              <CardDescription className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <CardDescription className="mt-2 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                 Request a zero-obligation 5-minute website and ad audit. We map one specific leak — no invented metrics, no pressure.
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-4">
               <Link
                 href="/free-audit"
-                className="inline-flex items-center space-x-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300"
+                className="inline-flex min-h-[44px] items-center space-x-1.5 text-base font-semibold text-blue-700 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300"
               >
                 <span>Request Free Audit</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -353,7 +353,7 @@ export default function HomePage() {
           </p>
           <Link
             href="/about"
-            className="inline-flex items-center space-x-1.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300"
+            className="inline-flex min-h-[44px] items-center space-x-1.5 text-base font-semibold text-blue-700 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300"
           >
             <span>Read the agency story</span>
             <ArrowRight className="h-3.5 w-3.5" />
