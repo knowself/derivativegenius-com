@@ -223,7 +223,7 @@ export default function CompanionKitPage() {
 
       <footer className="border-t border-neutral-900">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-neutral-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} Derivative Genius · Lake County, CA</p>
+          <p>© 2015-2027 Derivative Genius. All rights reserved.</p>
           <Link href="/" className="hover:text-neutral-300">
             Back to homepage
           </Link>
