@@ -49,6 +49,13 @@ export default function FreeAuditIndexPage() {
           Pick your industry. You&apos;ll see exactly where your business is
           invisible online — and the first thing we&apos;d fix.
         </p>
+        <p className="mx-auto mt-4 max-w-xl text-lg text-neutral-300">
+          Want proof first?{" "}
+          <Link href="/proof" className="font-bold text-amber-300 underline underline-offset-4 hover:text-amber-200">
+            See what one afternoon did to our own homepage
+          </Link>{" "}
+          — measured before and after, in public.
+        </p>
 
         <div className="mt-10 grid gap-5 text-left sm:grid-cols-3">
           {INDUSTRIES.map((ind) =>

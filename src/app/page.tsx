@@ -338,6 +338,13 @@ export default function HomePage() {
                 <span>Request Free Audit</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
+              <Link
+                href="/proof"
+                className="flex min-h-[44px] items-center space-x-1.5 text-base font-semibold text-blue-700 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300"
+              >
+                <span>See our own homepage proof</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </CardContent>
           </Card>
         </div>

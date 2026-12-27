@@ -6,6 +6,7 @@ const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.derivativegenius
 const routes: Array<{ path: string; priority: number }> = [
   { path: "/", priority: 1 },
   { path: "/free-audit", priority: 0.9 },
+  { path: "/proof", priority: 0.8 },
   { path: "/services", priority: 0.9 },
   { path: "/solutions", priority: 0.8 },
   { path: "/book", priority: 0.8 },
