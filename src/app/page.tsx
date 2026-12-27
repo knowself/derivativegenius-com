@@ -125,7 +125,7 @@ export default function HomePage() {
         </h1>
 
         <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-600 dark:text-slate-300 sm:text-xl leading-relaxed">
-          The easiest, fastest, and most affordable way to get your local business to the top of the Google search rankings, guaranteed!
+          Website, blog, and podcast working together to get your local business found on Google — and make your phone ring. Proof over hype: we show you the numbers.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

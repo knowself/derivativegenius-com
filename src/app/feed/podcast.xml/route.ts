@@ -70,7 +70,7 @@ export async function GET() {
     <title>The Derivative Genius Podcast</title>
     <link>${appUrl}/podcasts</link>
     <language>en-us</language>
-    <copyright>© ${new Date().getFullYear()} Derivative Genius</copyright>
+    <copyright>© 2015-2027 Derivative Genius. All rights reserved.</copyright>
     <description>Conversations and breakdowns on building income with AI — from the over-50 second-act playbook to local contractor teardowns.</description>
     <itunes:author>Joe Terry</itunes:author>
     <itunes:summary>Conversations and breakdowns on building income with AI — from the over-50 second-act playbook to local contractor teardowns.</itunes:summary>

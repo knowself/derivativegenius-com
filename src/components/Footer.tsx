@@ -124,7 +124,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-slate-200 dark:border-slate-800/60 pt-6 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} Derivative Genius. All rights reserved.
+          © 2015-2027 Derivative Genius. All rights reserved.
         </div>
       </div>
     </footer>
